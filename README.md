@@ -1,11 +1,33 @@
 # RainbowSoft 홈페이지
 
-피규어 큐레이터와 samlgate를 소개하는 회사 홈페이지입니다. `public/`의 정적 파일을 Cloudflare Worker `rainbowsoft-home`의 Static Assets로 배포합니다. Worker 스크립트와 서버 바인딩 없이 정적 파일만 제공합니다.
+피규어 큐레이터, 뮤직 큐레이터, samlgate를 소개하는 회사 홈페이지입니다. `public/`의 정적 파일을 Cloudflare Worker `rainbowsoft-home`의 Static Assets로 배포합니다. Worker 스크립트와 서버 바인딩 없이 정적 파일만 제공합니다.
 
-- 피규어 큐레이터: 상품명·캐릭터·제품 번호·JAN 검색, 발매 정보와 판매처별 가격 기록.
+- 피규어 큐레이터: 캐릭터와 작품을 기준으로 피규어·굿즈를 찾아 판매처별 가격과 재고를 비교.
+- 뮤직 큐레이터: 곡과 아티스트, YouTube 원곡·커버 탐색 및 일부 곡의 가사 학습.
 - samlgate: 브라우저 SAML 로그인으로 AWS 임시 자격 증명을 발급받는 오픈소스 CLI. 제품 사이트 원본은 `D:\rainbowsoft\samlgate\site`에서 관리하고 해당 저장소의 `.github/workflows/pages.yml`로 GitHub Pages에 배포합니다.
 
-홈페이지는 첨부 브랜드 이미지 네 장을 화면 전체 배경으로 사용하며, 다음 배경이 이전 배경 위로 서서히 이어집니다. 웹용 배경과 첫 이미지에서 추출한 RainbowSoft 글자는 `public/brand/`에서 제공합니다. 스크롤 효과는 CSS를 지원하는 브라우저에서 적용합니다.
+홈페이지는 각 서비스의 색과 마스코트를 적용한 소개 패널을 표시합니다. 마스코트와 RainbowSoft 워드마크는 `public/brand/`에서 제공합니다. 서비스 링크와 회사 정보는 홈과 지원 페이지의 푸터에 표시합니다.
+
+## 공통 푸터 관리
+
+[서비스 링크와 회사 정보](shared/footer/content.json), [HTML 템플릿](shared/footer/render.mjs), [공통 CSS](shared/footer/footer.css)는 이 저장소에서 수정합니다. RainbowSoft 홈의 서비스 버튼 주소와 지원 페이지의 문의 이메일도 이 데이터를 사용합니다.
+
+```text
+rainbowsoft/
+  rainbowsoft.co.kr/
+  figurecurator/
+  music-curator/
+  samlgate/
+```
+
+위와 같이 네 저장소를 같은 상위 폴더에 두고, RainbowSoft 홈 저장소에서 Node.js로 생성과 검사를 실행합니다.
+
+```powershell
+node scripts/sync-footer.mjs
+node scripts/sync-footer.mjs --check
+```
+
+이 명령은 각 저장소의 푸터 HTML 또는 모듈, 공통 CSS와 워드마크를 갱신합니다. 각 저장소의 변경을 검토하고 생성 결과를 함께 커밋합니다. 사이트별 푸터 색은 각 저장소의 `--rb-footer-*` CSS 변수로 조절합니다. 배포 시 각 사이트는 자기 저장소에 포함된 파일을 사용합니다.
 
 ## 검증 및 배포
 
