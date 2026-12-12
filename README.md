@@ -6,7 +6,9 @@
 - 뮤직 큐레이터: 곡과 아티스트, YouTube 원곡·커버 탐색 및 일부 곡의 가사 학습.
 - samlgate: 브라우저 SAML 로그인으로 AWS 임시 자격 증명을 발급받는 오픈소스 CLI. 제품 사이트 원본은 `D:\rainbowsoft\samlgate\site`에서 관리하고 해당 저장소의 `.github/workflows/pages.yml`로 GitHub Pages에 배포합니다.
 
-홈페이지는 각 서비스의 색과 마스코트를 적용한 소개 패널을 표시합니다. 마스코트와 RainbowSoft 워드마크는 `public/brand/`에서 제공합니다. 서비스 링크와 회사 정보는 홈과 지원 페이지의 푸터에 표시합니다.
+홈페이지는 각 서비스의 색과 마스코트를 적용한 소개 패널을 표시합니다. 마스코트와 RainbowSoft 워드마크는 `public/brand/`에서 제공합니다. 서비스 링크와 회사 정보는 홈, 지원, 개인정보처리방침, 이용약관 페이지의 푸터에 표시합니다.
+
+`public/privacy/`와 `public/terms/`는 뮤직 큐레이터, samlgate와 회사 홈페이지에 함께 적용되는 개인정보처리방침과 이용약관입니다. 피규어 큐레이터는 figure-curator.com의 `/privacy`와 `/terms`에서 자기 방침과 약관을 따로 두므로, 회사 페이지에는 그 링크만 둡니다. 방침이나 약관을 바꾸면 시행일과 각 페이지 끝의 변경 내역도 함께 고칩니다.
 
 ## 공통 푸터 관리
 
