@@ -44,34 +44,6 @@
           "preserve_query_string": true
         }
       }
-    },
-    {
-      "ref": "rainbowsoft_privacy",
-      "description": "Redirect company privacy links to Figure Curator policy",
-      "expression": "http.host eq \"rainbowsoft.co.kr\" and http.request.uri.path in {\"/privacy\" \"/privacy/\"}",
-      "action": "redirect",
-      "enabled": true,
-      "action_parameters": {
-        "from_value": {
-          "target_url": { "value": "https://figure-curator.com/privacy" },
-          "status_code": 302,
-          "preserve_query_string": true
-        }
-      }
-    },
-    {
-      "ref": "rainbowsoft_terms",
-      "description": "Redirect company terms links to Figure Curator policy",
-      "expression": "http.host eq \"rainbowsoft.co.kr\" and http.request.uri.path in {\"/terms\" \"/terms/\"}",
-      "action": "redirect",
-      "enabled": true,
-      "action_parameters": {
-        "from_value": {
-          "target_url": { "value": "https://figure-curator.com/terms" },
-          "status_code": 302,
-          "preserve_query_string": true
-        }
-      }
     }
   ]
 }

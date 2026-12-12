@@ -16,11 +16,11 @@ const wordmark = readFileSync(join(owner, "public/brand/rainbowsoft-wordmark.png
 const start = "<!-- BEGIN RAINBOWSOFT FOOTER (generated) -->";
 const end = "<!-- END RAINBOWSOFT FOOTER -->";
 
+// figurecurator is not synced: it renders its own Footer in src/worker.tsx, with links to its
+// own privacy policy and terms, and keeps its own copy of the footer CSS and wordmark.
 const sites = [
   { site: "rainbowsoft", root: owner, assetsDir: "public/brand", assets: "/brand", container: "wrap",
-    pages: ["public/index.html", "public/support/index.html"] },
-  { site: "figure-curator", root: join(workspace, "figurecurator"), assetsDir: "public/brand", assets: "/brand", container: "wrap",
-    adapter: "src/worker.tsx", module: "src/rainbowsoft-footer.generated.ts" },
+    pages: ["public/index.html", "public/support/index.html", "public/privacy/index.html", "public/terms/index.html"] },
   { site: "music-curator", root: join(workspace, "music-curator"), assetsDir: "public/brand", assets: "/brand", container: "shell",
     adapter: "src/views.mjs", module: "src/rainbowsoft-footer.generated.mjs" },
   { site: "samlgate", root: join(workspace, "samlgate"), assetsDir: "site/brand", assets: "./brand", container: "wrap",
@@ -34,6 +34,7 @@ function updateCompanyPage(page, html) {
     return html.replace(contact, (_, opening, label, closing) =>
       opening + contactHref(content.company.email) + label + escapeHtml(content.company.email) + closing);
   }
+  if (page !== "public/index.html") return html;
 
   const seen = new Set();
   const result = html.replace(/(<a class="button" data-rb-service="([^"]+)" href=")[^"]*(")/g,
@@ -95,5 +96,5 @@ if (check && changed.length) {
 } else if (changed.length) {
   for (const path of changed) console.log(`Updated ${path}`);
 } else {
-  console.log("All four RainbowSoft footers are up to date.");
+  console.log(`All ${sites.length} RainbowSoft footers are up to date.`);
 }
