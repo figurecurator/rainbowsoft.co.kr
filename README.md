@@ -6,30 +6,21 @@
 - 뮤직 큐레이터: 곡과 아티스트, YouTube 원곡·커버 탐색 및 일부 곡의 가사 학습.
 - samlgate: 브라우저 SAML 로그인으로 AWS 임시 자격 증명을 발급받는 오픈소스 CLI. 제품 사이트 원본은 `D:\rainbowsoft\samlgate\site`에서 관리하고 해당 저장소의 `.github/workflows/pages.yml`로 GitHub Pages에 배포합니다.
 
-홈페이지는 각 서비스의 색과 마스코트를 적용한 소개 패널을 표시합니다. 마스코트와 RainbowSoft 워드마크는 `public/brand/`에서 제공합니다. 서비스 링크와 회사 정보는 홈, 지원, 개인정보처리방침, 이용약관 페이지의 푸터에 표시합니다.
+홈페이지는 각 서비스의 색과 마스코트를 적용한 소개 패널을 표시합니다. 마스코트와 RainbowSoft 워드마크는 `public/brand/`에서 제공합니다.
 
-`public/privacy/`와 `public/terms/`는 뮤직 큐레이터, samlgate와 회사 홈페이지에 함께 적용되는 개인정보처리방침과 이용약관입니다. 피규어 큐레이터는 figure-curator.com의 `/privacy`와 `/terms`에서 자기 방침과 약관을 따로 두므로, 회사 페이지에는 그 링크만 둡니다. 방침이나 약관을 바꾸면 시행일과 각 페이지 끝의 변경 내역도 함께 고칩니다.
+## 지원, 방침, 약관
 
-## 공통 푸터 관리
+`public/support/`, `public/privacy/`, `public/terms/`는 samlgate와 회사 홈페이지에 적용되는 지원 안내, 개인정보처리방침과 이용약관입니다. 피규어 큐레이터와 뮤직 큐레이터는 각 사이트의 `/support`, `/privacy`, `/terms`에서 자기 것을 관리하며, 회사 페이지에는 그 링크만 둡니다. 방침이나 약관을 바꾸면 시행일과 각 페이지 끝의 변경 내역도 함께 고칩니다.
 
-[서비스 링크와 회사 정보](shared/footer/content.json), [HTML 템플릿](shared/footer/render.mjs), [공통 CSS](shared/footer/footer.css)는 이 저장소에서 수정합니다. RainbowSoft 홈의 서비스 버튼 주소와 지원 페이지의 문의 이메일도 이 데이터를 사용합니다.
+## 푸터
 
-```text
-rainbowsoft/
-  rainbowsoft.co.kr/
-  figurecurator/
-  music-curator/
-  samlgate/
-```
+공통 푸터를 생성·동기화하던 `shared/footer/`와 `scripts/sync-footer.mjs`는 없앴습니다. 디자인(워드마크, 서비스 링크, 회사 정보, 지원·개인정보처리방침·이용약관 링크 줄)은 같게 두되, 각 사이트가 자기 저장소에서 푸터 마크업과 CSS를 직접 고칩니다.
 
-위와 같이 저장소들을 같은 상위 폴더에 두고, RainbowSoft 홈 저장소에서 Node.js로 생성과 검사를 실행합니다.
+- 이 저장소: 각 HTML 페이지의 `<footer class="rb-footer">`와 `public/brand/rainbowsoft-footer.css`. 링크 줄은 이 사이트의 `/support/`, `/privacy/`, `/terms/`를 가리킵니다.
+- 피규어 큐레이터, 뮤직 큐레이터: 각 저장소의 푸터가 자기 사이트의 지원·방침·약관을 가리킵니다.
+- samlgate: `site/index.html`의 푸터가 이 사이트의 지원·방침·약관을 가리킵니다.
 
-```powershell
-node scripts/sync-footer.mjs
-node scripts/sync-footer.mjs --check
-```
-
-이 명령은 RainbowSoft 홈, 뮤직 큐레이터, samlgate 저장소의 푸터 HTML 또는 모듈, 공통 CSS와 워드마크를 갱신합니다. 피규어 큐레이터는 자체 개인정보처리방침·이용약관 링크가 있는 푸터를 `src/worker.tsx`에서 직접 그리고 푸터 CSS와 워드마크도 자기 저장소에서 관리하므로, 이 스크립트가 건드리지 않습니다. 각 저장소의 변경을 검토하고 생성 결과를 함께 커밋합니다. 사이트별 푸터 색은 각 저장소의 `--rb-footer-*` CSS 변수로 조절합니다. 배포 시 각 사이트는 자기 저장소에 포함된 파일을 사용합니다.
+푸터 디자인을 바꿀 때는 네 저장소를 함께 고칩니다. 사이트별 푸터 색은 각 사이트의 `--rb-footer-*` CSS 변수로 조절합니다.
 
 ## 검증 및 배포
 
